@@ -1,0 +1,10 @@
+import express from "express";
+import { protect } from "../middleware/auth.js";
+import { getSwappableSlots, createSwapRequest, respondToSwap, getMySwapRequests } from "../controllers/swapController.js";
+const router = express.Router();
+router.use(protect);
+router.get("/swappable", getSwappableSlots);
+router.post("/request", createSwapRequest);
+router.post("/respond/:id", respondToSwap);
+router.get("/my-requests", getMySwapRequests);
+export default router;
